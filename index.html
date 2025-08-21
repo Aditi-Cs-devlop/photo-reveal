@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Tanishq! 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(to top right, #ffe6f0, #e6f7ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 2rem;
+      margin: 20px 0 10px 0;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px; /* added small gap */
+      width: 100%;
+      max-width: 850px;
+      padding: 10px;
+    }
+
+    .photo-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1; /* always square */
+      cursor: pointer;
+      background: #fff0f5;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* keeps any resolution neat */
+      display: none; /* hidden until revealed */
+    }
+
+    .photo-card.revealed img {
+      display: block;
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff99cc, #ff4d88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: bold;
+      transition: opacity 0.8s ease;
+    }
+
+    .photo-card.revealed .cover {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hearts {
+      margin-top: 20px;
+      font-size: 2rem;
+      animation: pulse 1.5s infinite;
+      color: #ff4d88;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Surprise Message */
+    .surprise-message {
+      display: none;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      max-width: 500px;
+      animation: popIn 1s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .surprise-message h2 {
+      color: #ff4d88;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .surprise-message p {
+      color: #444;
+      font-size: 1.1rem;
+    }
+
+    /* Glitter effect */
+    .glitter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: glitterFall 5s linear infinite;
+    }
+
+    @keyframes glitterFall {
+      from { transform: translateY(-10px); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday, Tanishq! 🎂</h1>
+  <p>Tap each photo to reveal our sweetest memories 💕</p>
+
+  <div class="gallery">
+    <!-- 8 Photos -->
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo1.jpg" alt="Memory 1">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo2.jpg" alt="Memory 2">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo3.jpg" alt="Memory 3">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo4.jpg" alt="Memory 4">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo5.jpg" alt="Memory 5">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo6.jpg" alt="Memory 6">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo7.jpg" alt="Memory 7">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+
+    <div class="photo-card" onclick="revealPhoto(this)">
+      <img src="your-photo8.jpg" alt="Memory 8">
+      <div class="cover">Click to Reveal 🎁</div>
+    </div>
+  </div>
+
+  <div class="surprise-message" id="finalMessage">
+    <h2>💖 Surprise! 💖</h2>
+    <p>Tanishq, every memory with you is a treasure.  
+       You make life brighter, happier, and full of love.  
+       Here’s to many more adventures together 💕✨</p>
+  </div>
+
+  <div class="hearts">💖💝💕</div>
+
+  <div class="glitter" id="glitter"></div>
+
+  <script>
+    let revealedCount = 0;
+    const totalPhotos = 8; // updated to 8
+
+    function revealPhoto(card) {
+      if (!card.classList.contains("revealed")) {
+        card.classList.add("revealed");
+        revealedCount++;
+      }
+
+      if (revealedCount === totalPhotos) {
+        document.getElementById("finalMessage").style.display = "block";
+      }
+    }
+
+    // Glitter generator
+    function createSparkle() {
+      const glitter = document.getElementById("glitter");
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkle");
+      sparkle.style.left = Math.random() * window.innerWidth + "px";
+      sparkle.style.animationDuration = 3 + Math.random() * 3 + "s";
+      sparkle.style.background = ["#fff", "#ffccff", "#ffff99", "#ccffff"][Math.floor(Math.random()*4)];
+      glitter.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 6000);
+    }
+
+    setInterval(createSparkle, 200);
+  </script>
+</body>
+</html>
